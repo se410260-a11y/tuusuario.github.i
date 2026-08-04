@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HyperCars | El Mundo de los Autos Deportivos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#070707;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#ff000030 0%,transparent 20%),
+radial-gradient(circle,#00bfff30 0%,transparent 20%);
+background-size:300px 300px;
+animation:fondo 20s linear infinite;
+z-index:-2;
+}
+
+@keyframes fondo{
+from{transform:translate(0,0);}
+to{transform:translate(-300px,-300px);}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:20px;
+background:#000000aa;
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:red;
+}
+
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+header h1{
+font-size:70px;
+text-shadow:0 0 20px red;
+animation:brillo 2s infinite alternate;
+}
+
+@keyframes brillo{
+from{text-shadow:0 0 10px red;}
+to{text-shadow:0 0 40px red;}
+}
+
+header p{
+font-size:22px;
+margin-top:20px;
+color:#ddd;
+}
+
+.boton{
+margin-top:40px;
+padding:18px 40px;
+background:red;
+border:none;
+border-radius:40px;
+font-size:20px;
+cursor:pointer;
+transition:.4s;
+color:white;
+}
+
+.boton:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px red;
+}
+
+section{
+padding:120px 10%;
+}
+
+.titulo{
+font-size:50px;
+text-align:center;
+margin-bottom:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:40px;
+}
+
+.card{
+background:#151515;
+border-radius:20px;
+overflow:hidden;
+transition:.5s;
+opacity:0;
+transform:translateY(80px);
+}
+
+.card.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-20px) scale(1.03);
+box-shadow:0 0 40px red;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.card h2{
+padding:20px;
+}
+
+.card p{
+padding:0 20px 30px;
+color:#bbb;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+text-align:center;
+}
+
+.numero{
+font-size:60px;
+color:red;
+font-weight:bold;
+}
+
+.barra{
+width:100%;
+height:20px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.progreso{
+height:100%;
+width:0;
+background:linear-gradient(90deg,red,orange);
+transition:2s;
+}
+
+footer{
+padding:50px;
+text-align:center;
+background:black;
+margin-top:100px;
+}
+
+#top{
+position:fixed;
+bottom:30px;
+right:30px;
+padding:15px;
+font-size:20px;
+border:none;
+background:red;
+border-radius:50%;
+cursor:pointer;
+display:none;
+color:white;
+}
+
+.particula{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:subir linear infinite;
+opacity:.5;
+}
+
+@keyframes subir{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100vh);
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<a href="#">Inicio</a>
+<a href="#autos">Autos</a>
+<a href="#datos">Datos</a>
+
+</nav>
+
+<header>
+
+<h1>HYPERCARS</h1>
+
+<p>La velocidad llevada al máximo.</p>
+
+<button class="boton" onclick="document.getElementById('autos').scrollIntoView()">
+Explorar
+</button>
+
+</header>
+
+<section id="autos">
+
+<h1 class="titulo">Autos Deportivos</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7">
+
+<h2>Ferrari</h2>
+
+<p>Los Ferrari representan lujo, velocidad y tecnología italiana.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+
+<h2>Lamborghini</h2>
+
+<p>Diseño agresivo con motores V10 y V12 impresionantes.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d">
+
+<h2>Bugatti</h2>
+
+<p>Uno de los fabricantes de los autos más rápidos del planeta.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+
+<h2>McLaren</h2>
+
+<p>Inspirado en la Fórmula 1 con una aceleración increíble.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c">
+
+<h2>Porsche</h2>
+
+<p>Elegancia alemana y rendimiento extraordinario.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341">
+
+<h2>Koenigsegg</h2>
+
+<p>Innovación extrema con récords mundiales de velocidad.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="datos">
+
+<h1 class="titulo">Estadísticas</h1>
+
+<div class="stats">
+
+<div>
+
+<div class="numero" data-num="490">0</div>
+
+Caballos de fuerza
+
+<div class="barra">
+
+<div class="progreso" style="--w:90%"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="numero" data-num="420">0</div>
+
+Km/h
+
+<div class="barra">
+
+<div class="progreso" style="--w:95%"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="numero" data-num="2">0</div>
+
+Segundos 0-100
+
+<div class="barra">
+
+<div class="progreso" style="--w:100%"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>HyperCars</h2>
+
+<p>El mundo de la velocidad.</p>
+
+</footer>
+
+<button id="top">↑</button>
+
+<script>
+
+document.querySelectorAll(".card").forEach(card=>{
+
+new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+
+if(e.isIntersecting){
+
+card.classList.add("visible");
+
+}
+
+});
+
+}).observe(card);
+
+});
+
+const numeros=document.querySelectorAll(".numero");
+
+numeros.forEach(numero=>{
+
+let fin=numero.dataset.num;
+
+let n=0;
+
+let intervalo=setInterval(()=>{
+
+n++;
+
+numero.innerHTML=n;
+
+if(n>=fin) clearInterval(intervalo);
+
+},5);
+
+});
+
+document.querySelectorAll(".progreso").forEach(barra=>{
+
+setTimeout(()=>{
+
+barra.style.width=barra.style.getPropertyValue("--w");
+
+barra.style.width=barra.getAttribute("style").split(":")[1];
+
+},500);
+
+});
+
+let topBtn=document.getElementById("top");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+}
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+for(let i=0;i<150;i++){
+
+let p=document.createElement("div");
+
+p.className="particula";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=(5+Math.random()*10)+"s";
+
+p.style.animationDelay=Math.random()*10+"s";
+
+document.body.appendChild(p);
+
+}
+
+</script>
+
+</body>
+</html>
